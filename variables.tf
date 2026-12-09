@@ -8,6 +8,8 @@ Optional:
     - queue_id
     - queue_name
     - resource_group_name
+    - timeouts (block):
+        - read (optional)
 EOT
 
   type = map(object({
@@ -16,6 +18,9 @@ EOT
     queue_id            = optional(string)
     queue_name          = optional(string)
     resource_group_name = optional(string)
+    timeouts = optional(object({
+      read = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([

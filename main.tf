@@ -6,5 +6,12 @@ data "azurerm_servicebus_queue_authorization_rule" "servicebus_queue_authorizati
   queue_id            = each.value.queue_id
   queue_name          = each.value.queue_name
   resource_group_name = each.value.resource_group_name
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      read = timeouts.value.read
+    }
+  }
 }
 
