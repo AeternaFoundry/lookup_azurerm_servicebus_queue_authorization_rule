@@ -33,6 +33,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.servicebus_queue_authorization_rule_lookup : (
+        v.queue_id == null || (can(regex("^(/[^/]+/[^/]+)+$", v.queue_id)))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.servicebus_queue_authorization_rule_lookup : (
         v.namespace_name == null || ((can(regex("^[a-zA-Z][-a-zA-Z0-9]{4,48}[a-zA-Z0-9]$", v.namespace_name))) && (!can(regex("(-|-sb|-mgmt)$", v.namespace_name))))
       )
     ])
@@ -78,6 +86,5 @@ EOT
     ])
     error_message = "[from resourcegroups.ValidateName: must match ^[-\\w._()]+$]"
   }
-  # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
